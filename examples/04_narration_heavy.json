@@ -1,0 +1,68 @@
+{
+  "_description": "Narration-heavy format. Alternates between dialogue and narrator commentary. Good for documentary / essay style videos.",
+  "_features": ["narration", "partition", "status", "sticker"],
+
+  "header": {
+    "name": "The Pivot",
+    "subtitle": "A True Story  /  2023"
+  },
+  "theme": "light",
+  "caption": "We pivoted 4 times.\nWe're profitable now.\nKind of.",
+
+  "messages": [
+    {
+      "type": "narration",
+      "text": "January. The idea was simple. An app for dog owners."
+    },
+    { "type": "status", "text": "Investor call, January 8" },
+    {
+      "type": "message", "side": "right", "sender": "Investor",
+      "text": "What's the TAM?",
+      "delay_after": 600
+    },
+    {
+      "type": "message", "side": "left", "sender": "Founder",
+      "text": "Every dog owner in Japan. That's 15 million dogs.",
+      "typing_delay": 500
+    },
+    {
+      "type": "message", "side": "right", "sender": "Investor",
+      "text": "Do dogs pay?",
+      "reaction": "🤔",
+      "delay_after": 600
+    },
+    { "type": "sticker", "side": "left", "emoji": "😶", "delay_after": 500 },
+    { "type": "partition", "label": "Pivot #1 — March" },
+    {
+      "type": "narration",
+      "text": "We pivoted to cat owners. Then to pet insurance. Then to human insurance. The dogs were never mentioned again."
+    },
+    { "type": "status", "text": "Board meeting, June 3" },
+    {
+      "type": "message", "side": "right", "sender": "Investor",
+      "text": "Where are we with revenue?",
+      "delay_after": 600
+    },
+    {
+      "type": "message", "side": "left", "sender": "Founder",
+      "text": "We have 3 paying customers.\n2 are my parents.",
+      "typing_delay": 900,
+      "delay_after": 700
+    },
+    {
+      "type": "message", "side": "right", "sender": "Investor",
+      "text": "And the third?",
+      "delay_after": 500
+    },
+    {
+      "type": "message", "side": "left", "sender": "Founder",
+      "text": "My dog.",
+      "typing_delay": 1400,
+      "read": true
+    },
+    {
+      "type": "narration",
+      "text": "The investor laughed. We took that as a yes."
+    }
+  ]
+}

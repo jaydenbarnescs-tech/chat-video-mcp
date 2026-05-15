@@ -1,0 +1,66 @@
+{
+  "_description": "4-person group chat using the characters map. Each speaker has a distinct bubble color.",
+  "_features": ["characters", "multi-speaker", "narration", "status", "reaction"],
+
+  "header": {
+    "name": "Startup Slack",
+    "subtitle": "#general  /  Monday standup"
+  },
+  "theme": "light",
+  "caption": "Every Monday.\nWithout fail.",
+
+  "characters": {
+    "CEO":      { "side": "right", "bubble": "#1C1C1E", "text": "#FFFFFF" },
+    "Dev":      { "side": "left",  "bubble": "#FFFFFF", "text": "#1C1C1E" },
+    "Designer": { "side": "left",  "bubble": "#E5E5EA", "text": "#1C1C1E" },
+    "PM":       { "side": "right", "bubble": "#0A84FF", "text": "#FFFFFF" }
+  },
+
+  "messages": [
+    { "type": "status", "text": "Monday, 9:00 AM" },
+    {
+      "type": "narration",
+      "text": "The weekly standup. Everyone is here. Nobody wants to go first."
+    },
+    {
+      "type": "message", "character": "CEO",
+      "text": "Who's updating on progress?",
+      "delay_after": 600
+    },
+    { "type": "sticker", "side": "left", "emoji": "😶", "delay_after": 400 },
+    {
+      "type": "message", "character": "PM",
+      "text": "Dev, want to start?",
+      "delay_after": 500
+    },
+    {
+      "type": "message", "character": "Dev",
+      "text": "Still in progress. Blocked on design.",
+      "typing_delay": 600,
+      "delay_after": 500
+    },
+    {
+      "type": "message", "character": "Designer",
+      "text": "Blocked on specs from PM.",
+      "typing_delay": 400,
+      "reaction": "😇",
+      "delay_after": 500
+    },
+    {
+      "type": "message", "character": "PM",
+      "text": "Specs are blocked on CEO approval.",
+      "typing_delay": 500,
+      "delay_after": 500
+    },
+    {
+      "type": "message", "character": "CEO",
+      "text": "I approved this last week.",
+      "reaction": "😳",
+      "delay_after": 600
+    },
+    {
+      "type": "narration",
+      "text": "No one moved. The Jira ticket remained In Progress. The standup was extended by 45 minutes."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "_description": "Dark theme with all features. Good for tech / developer content.",
+  "_features": ["dark theme", "characters", "narration", "reaction", "read", "sticker", "partition"],
+
+  "header": {
+    "name": "On-call",
+    "subtitle": "Production incident  /  3:17 AM"
+  },
+  "theme": "dark",
+  "caption": "The deploy was on Friday.\nOf course it was.",
+
+  "characters": {
+    "PagerDuty": { "side": "right", "bubble": "#FF3B30", "text": "#FFFFFF" },
+    "Dev":       { "side": "left",  "bubble": "#2C2C2E", "text": "#FFFFFF" },
+    "Manager":   { "side": "right", "bubble": "#0A84FF", "text": "#FFFFFF" }
+  },
+
+  "messages": [
+    { "type": "status", "text": "Friday, 3:17 AM" },
+    {
+      "type": "message", "character": "PagerDuty",
+      "text": "CRITICAL: API error rate 94%. P0 incident.",
+      "reaction": "🚨",
+      "delay_after": 500
+    },
+    {
+      "type": "narration",
+      "text": "The developer had been asleep for 40 minutes. It was their first deployment in three months."
+    },
+    {
+      "type": "message", "character": "Dev",
+      "text": "rolling back",
+      "typing_delay": 800,
+      "delay_after": 500
+    },
+    { "type": "status", "text": "3:24 AM" },
+    {
+      "type": "message", "character": "Dev",
+      "text": "rollback failed",
+      "typing_delay": 400,
+      "delay_after": 400
+    },
+    { "type": "sticker", "side": "left", "emoji": "😶", "delay_after": 400 },
+    {
+      "type": "message", "character": "Manager",
+      "text": "What's the ETA?",
+      "typing_delay": 600,
+      "delay_after": 500
+    },
+    {
+      "type": "message", "character": "Dev",
+      "text": "unknown",
+      "typing_delay": 1200,
+      "delay_after": 600
+    },
+    { "type": "partition", "label": "47 minutes later" },
+    { "type": "status", "text": "4:11 AM" },
+    {
+      "type": "message", "character": "Dev",
+      "text": "fixed. it was a typo.",
+      "reaction": "💀",
+      "delay_after": 500
+    },
+    {
+      "type": "message", "character": "Manager",
+      "text": "We'll do the post-mortem Monday.",
+      "read": "Delivered",
+      "delay_after": 500
+    },
+    { "type": "sticker", "side": "left", "emoji": "😭" }
+  ]
+}

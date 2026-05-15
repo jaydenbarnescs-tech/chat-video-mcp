@@ -50,6 +50,25 @@ Then restart Claude. Two tools become available:
 
 ---
 
+## Examples
+
+Six ready-to-run configs in `examples/`. Run any with:
+
+```bash
+python3.12 examples/run.py examples/01_basic_dialogue.json
+```
+
+| Example | Features |
+|---|---|
+| `01_basic_dialogue.json` | message, partition, caption |
+| `02_reactions_receipts_stickers.json` | reaction, read, typing_delay, sticker |
+| `03_multi_character.json` | characters map, 4 speakers, narration |
+| `04_narration_heavy.json` | narration, partition, documentary style |
+| `05_image_bubble.json` | image bubble with caption |
+| `06_dark_theme.json` | dark theme, all features |
+
+---
+
 ## Quick example
 
 ```json

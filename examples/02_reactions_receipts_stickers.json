@@ -1,0 +1,63 @@
+{
+  "_description": "Demonstrates reactions, read receipts, typing delays, and stickers.",
+  "_features": ["reaction", "read", "typing_delay", "sticker", "status"],
+
+  "header": {
+    "name": "Tanaka-san",
+    "subtitle": "Salary Negotiation  /  Tokyo, 2024"
+  },
+  "theme": "light",
+  "caption": "Always negotiate.\nEven in Japan.",
+
+  "messages": [
+    { "type": "status", "text": "Tuesday, 11:02 AM" },
+    {
+      "type": "message", "side": "right", "sender": "HR",
+      "text": "We'd like to extend you an offer.",
+      "reaction": "🎉",
+      "delay_after": 700
+    },
+    {
+      "type": "message", "side": "left", "sender": "Me",
+      "text": "Thank you. What's the package?",
+      "typing_delay": 500
+    },
+    {
+      "type": "message", "side": "right", "sender": "HR",
+      "text": "¥5.2M base, standard benefits.",
+      "delay_after": 600
+    },
+    {
+      "type": "message", "side": "left", "sender": "Me",
+      "text": "I was thinking closer to ¥7M.",
+      "typing_delay": 1200,
+      "reaction": "😅"
+    },
+    {
+      "type": "message", "side": "right", "sender": "HR",
+      "text": "...",
+      "typing_delay": 2000,
+      "delay_after": 600
+    },
+    {
+      "type": "message", "side": "right", "sender": "HR",
+      "text": "Let me check with the team.",
+      "delay_after": 500
+    },
+    { "type": "sticker", "side": "left", "emoji": "🤞", "delay_after": 500 },
+    { "type": "status", "text": "3 hours later" },
+    {
+      "type": "message", "side": "right", "sender": "HR",
+      "text": "We can do ¥6.5M.",
+      "reaction": "👍",
+      "delay_after": 600
+    },
+    {
+      "type": "message", "side": "left", "sender": "Me",
+      "text": "Done.",
+      "read": "Seen",
+      "delay_after": 500
+    },
+    { "type": "sticker", "side": "left", "emoji": "🎉" }
+  ]
+}

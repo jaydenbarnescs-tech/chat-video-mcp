@@ -1,0 +1,24 @@
+{
+  "_description": "Basic two-person dialogue. Minimal config — good starting point.",
+  "_features": ["message", "partition", "caption"],
+
+  "header": {
+    "name": "Howie",
+    "subtitle": "HQ × Howie  /  Tokyo"
+  },
+  "theme": "light",
+  "caption": "I've had this exact conversation 100+ times.",
+
+  "messages": [
+    { "type": "message", "side": "right", "sender": "HQ", "text": "Let's close fast." },
+    { "type": "message", "side": "left",  "sender": "Me", "text": "He needs 3 months notice.", "typing_delay": 600 },
+    { "type": "message", "side": "right", "sender": "HQ", "text": "Can we offer equity?" },
+    { "type": "message", "side": "left",  "sender": "Me", "text": "His wife will say no.", "typing_delay": 700 },
+    { "type": "message", "side": "right", "sender": "HQ", "text": "HIS WIFE?!" },
+    { "type": "message", "side": "left",  "sender": "Me", "text": "She has veto power.\nThis is Japan.", "read": true },
+    { "type": "partition", "label": "3 months later" },
+    { "type": "message", "side": "right", "sender": "HQ", "text": "Is he available yet?" },
+    { "type": "message", "side": "left",  "sender": "Me", "text": "His wife said no.", "typing_delay": 1000 },
+    { "type": "sticker",  "side": "right", "emoji": "😭" }
+  ]
+}

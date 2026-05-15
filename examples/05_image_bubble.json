@@ -1,0 +1,45 @@
+{
+  "_description": "Image bubble example. Update the 'path' field to point to a local image file before running.",
+  "_features": ["image", "caption on image", "characters"],
+
+  "header": {
+    "name": "Design Review",
+    "subtitle": "Figma drop  /  #product"
+  },
+  "theme": "light",
+  "caption": "Ship it.",
+
+  "characters": {
+    "Designer": { "side": "left",  "bubble": "#FFFFFF", "text": "#1C1C1E" },
+    "PM":       { "side": "right", "bubble": "#0A84FF", "text": "#FFFFFF" }
+  },
+
+  "messages": [
+    { "type": "status", "text": "Friday, 4:58 PM" },
+    {
+      "type": "message", "character": "Designer",
+      "text": "Final version. Ready for your sign-off.",
+      "delay_after": 600
+    },
+    {
+      "type": "image",
+      "character": "Designer",
+      "path": "~/Downloads/生成画像1.png",
+      "caption": "v3 — final",
+      "delay_after": 1000
+    },
+    {
+      "type": "message", "character": "PM",
+      "text": "This is great.",
+      "typing_delay": 800,
+      "reaction": "🔥",
+      "delay_after": 500
+    },
+    {
+      "type": "message", "character": "PM",
+      "text": "Can we change the font?",
+      "delay_after": 500
+    },
+    { "type": "sticker", "side": "left", "emoji": "😶" }
+  ]
+}

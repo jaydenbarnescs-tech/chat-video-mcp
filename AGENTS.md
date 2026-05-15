@@ -1,5 +1,21 @@
 # AGENTS.md — chat-video-mcp
 
+## Example configs
+
+Ready-to-run JSON examples are in the `examples/` directory.
+Run any of them with: `python3.12 examples/run.py examples/<file>.json`
+
+| File | Features demonstrated |
+|---|---|
+| `01_basic_dialogue.json` | message, partition, caption — minimal starting point |
+| `02_reactions_receipts_stickers.json` | reaction, read receipt, typing_delay, sticker, status |
+| `03_multi_character.json` | characters map, 4 speakers, narration |
+| `04_narration_heavy.json` | narration-heavy, partition, documentary style |
+| `05_image_bubble.json` | image bubble with caption (update path before running) |
+| `06_dark_theme.json` | dark theme, all features combined |
+
+---
+
 Reference for AI agents using the `chat-video-mcp` MCP server.
 
 ---
