@@ -4,12 +4,18 @@ Converts a JSON config into a self-contained animated HTML file.
 
 Supported message types:
   message   - chat bubble with optional reaction, read receipt, typing indicator
+  image     - image bubble (path is base64-embedded at render time)
+  narration - screenplay-style narrator caption with typewriter effect
   partition - "— 3 months later —" divider with animated lines
   sticker   - large emoji / standalone emoji message
   status    - centered gray label (e.g. "Today at 9:41 AM")
 """
 
 import json
+import base64
+import copy
+import mimetypes
+from pathlib import Path
 
 # --- Timing constants (ms) ---
 TYPING_SPEED_MS       = 36
@@ -24,6 +30,27 @@ STATUS_MS             = 500
 START_DELAY_MS        = 600
 CAPTION_MS            = 1600
 END_BUFFER_MS         = 2200
+
+
+def _embed_images(config: dict) -> dict:
+    """
+    Deep-copy config and replace every image item's `path` with an
+    inline base64 data URI so the rendered HTML is fully self-contained.
+    Raises FileNotFoundError with a helpful message if a path doesn't exist.
+    """
+    config = copy.deepcopy(config)
+    for item in config.get("messages", []):
+        if item.get("type") == "image" and "path" in item:
+            p = Path(item["path"]).expanduser().resolve()
+            if not p.exists():
+                raise FileNotFoundError(
+                    f"Image not found: {item['path']!r}\n"
+                    f"Resolved to: {p}"
+                )
+            mime = mimetypes.guess_type(str(p))[0] or "image/png"
+            b64  = base64.b64encode(p.read_bytes()).decode()
+            item["_data_uri"] = f"data:{mime};base64,{b64}"
+    return config
 
 
 def estimate_duration(config: dict) -> int:
@@ -41,6 +68,8 @@ def estimate_duration(config: dict) -> int:
             )
             if item.get("reaction"):
                 total += 450
+        elif t == "image":
+            total += item.get("delay_after", DEFAULT_DELAY_AFTER) + 500
         elif t == "narration":
             chars = len(item.get("text", ""))
             total += chars * 22 + item.get("delay_after", 700) + 360
@@ -56,6 +85,7 @@ def estimate_duration(config: dict) -> int:
 
 
 def render_html(config: dict) -> str:
+    config  = _embed_images(config)          # inline all image paths as base64
     header  = config.get("header", {})
     name    = header.get("name", "")
     sub     = header.get("subtitle", "")
@@ -321,6 +351,33 @@ body {
   transition: opacity 0.5s ease;
 }
 .caption-row.show { opacity: 1; }
+
+/* ── image bubble ── */
+.img-bubble {
+  max-width: 72%;
+  border-radius: 18px;
+  overflow: hidden;
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.34,1.2,0.64,1);
+}
+.img-bubble.dark  { border-bottom-right-radius: 5px; }
+.img-bubble.light { border-bottom-left-radius: 5px; box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
+.img-bubble.pop   { opacity: 1; transform: scale(1); }
+
+.chat-img {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  max-height: 240px;
+  object-fit: cover;
+}
+.img-caption {
+  font-size: 12px;
+  padding: 5px 12px 8px;
+  line-height: 1.35;
+}
 
 /* ── narration ── */
 .narration-row {
@@ -642,6 +699,53 @@ async function renderStatus(item) {
   await sleep(500);
 }
 
+// ── Image bubble ─────────────────────────────────────────────────────────────
+async function renderImage(item) {
+  const t = getTheme();
+  const charCfg  = (CFG.characters || {})[item.character] || {};
+  const side     = item.side || charCfg.side || 'left';
+  const isRight  = side === 'right';
+  const sender   = item.sender || item.character || '';
+  const delayAfter = item.delay_after ?? 860;
+
+  const row = document.createElement('div');
+  row.className = `msg-row ${side}`;
+  row.style.opacity = '1';   // row itself is always visible; bubble does its own animation
+
+  if (sender) {
+    const lbl = document.createElement('div');
+    lbl.className = 'sender-label';
+    lbl.style.color = t.sender;
+    lbl.textContent = sender;
+    row.appendChild(lbl);
+  }
+
+  const wrap = document.createElement('div');
+  wrap.className = `img-bubble ${isRight ? 'dark' : 'light'}`;
+
+  const img = document.createElement('img');
+  img.className = 'chat-img';
+  img.src = item._data_uri || '';
+  wrap.appendChild(img);
+
+  if (item.caption) {
+    const cap = document.createElement('div');
+    cap.className = 'img-caption';
+    cap.style.background = isRight ? 'rgba(0,0,0,0.15)' : 'rgba(0,0,0,0.04)';
+    cap.style.color = isRight ? 'rgba(255,255,255,0.85)' : t.sender;
+    cap.textContent = item.caption;
+    wrap.appendChild(cap);
+  }
+
+  row.appendChild(wrap);
+  chat.appendChild(row);
+
+  await ensureVisible(row);
+  await sleep(60);
+  wrap.classList.add('pop');      // scale + fade in
+  await sleep(delayAfter);
+}
+
 // ── Narration ────────────────────────────────────────────────────────────────
 // Renders a screenplay-style narrator caption — italic, centered, subtle
 // background tint, typewriter at reading speed (~18 ms/char).
@@ -712,6 +816,7 @@ async function run() {
   for (const item of (CFG.messages || [])) {
     const type = item.type || 'message';
     if      (type === 'message')   await renderMessage(item);
+    else if (type === 'image')     await renderImage(item);
     else if (type === 'narration') await renderNarration(item);
     else if (type === 'partition') await renderPartition(item);
     else if (type === 'sticker')   await renderSticker(item);
